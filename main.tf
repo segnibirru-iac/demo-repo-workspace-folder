@@ -12,7 +12,7 @@ provider "azurerm" {
   features {
 
   }
-  subscription_id = "a3adf20e-4966-4afb-b717-4de1baae6db1" # Add your subscription ID here (found in Azure Portal) - Or use Windows environment variable AZURE_SUBSCRIPTION_ID / MacOS/Linux environment variable AZURE_SUBSCRIPTION_ID
+  subscription_id = "7a3c6854-0fe1-42eb-b5b9-800af1e53d70" # Add your subscription ID here (found in Azure Portal) - Or use Windows environment variable AZURE_SUBSCRIPTION_ID / MacOS/Linux environment variable AZURE_SUBSCRIPTION_ID
 }
 
 
@@ -32,3 +32,4 @@ resource "azurerm_storage_account" "example" {
     environment = "staging"
   }
 }
+
