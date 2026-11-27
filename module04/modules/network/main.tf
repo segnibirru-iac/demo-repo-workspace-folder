@@ -1,15 +1,5 @@
-# Child-modul: nettverk
-#
-# Flyttet fra module03/main.tf. Modulen ser ingenting i root-modulen –
-# verken ressursgruppen, var.kortnavn eller local.name_prefix. Alt den
-# trenger kommer inn som variabler (variables.tf):
-#
-#   module03 (root)                        ->  module04 (child)
-#   local.name_prefix                      ->  var.name_prefix
-#   azurerm_resource_group.main.location   ->  var.location
-#   azurerm_resource_group.main.name       ->  var.resource_group_name
-#
-# Ingen provider-blokk her: modulen arver provideren fra root.
+# Child-modul: ser ingenting i root. Alt kommer inn som variabler.
+# Ingen provider-blokk – den arves fra root.
 
 resource "azurerm_virtual_network" "this" {
   name                = "${var.name_prefix}-vnet"
@@ -18,7 +8,6 @@ resource "azurerm_virtual_network" "this" {
   resource_group_name = var.resource_group_name
 }
 
-# VNet ligger i samme modul, så azurerm_virtual_network.this.name virker fortsatt.
 resource "azurerm_subnet" "this" {
   name                 = "${var.name_prefix}-snet"
   resource_group_name  = var.resource_group_name

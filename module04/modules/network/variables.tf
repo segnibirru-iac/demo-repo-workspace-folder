@@ -1,8 +1,5 @@
-# Kontrakten – inn: det modulen trenger fra den som kaller den.
-# Ingen defaults: kalleren må bevisst sende inn alle tre.
-
 variable "name_prefix" {
-  description = "Navneprefiks for ressursene, f.eks. \"<kortnavn>-tisip-iac\". Sendes inn fra root (local.name_prefix)."
+  description = "Navneprefiks, f.eks. \"sb95-tisip-iac\"."
   type        = string
 }
 
@@ -12,6 +9,6 @@ variable "location" {
 }
 
 variable "resource_group_name" {
-  description = "Navnet på ressursgruppen nettverket skal ligge i."
+  description = "Ressursgruppen nettverket skal ligge i."
   type        = string
 }
