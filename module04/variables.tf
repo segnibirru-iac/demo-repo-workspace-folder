@@ -22,29 +22,15 @@ variable "project" {
 }
 
 variable "location" {
-  description = "Azure-region (programmatisk navn, Kun regioner tillatt i tenanten."
+  description = "Azure-region (programmatisk navn). Kun regioner tillatt i tenanten."
   type        = string
   default     = "norwayeast"
 
+  # norwaywest er fjernet – tenanten tillater bare disse fire (Azure Policy)
   validation {
-    condition     = contains(["northeurope", "uksouth", "westeurope", "norwayeast", "norwaywest"], var.location)
-    error_message = "Ugyldig location. Tillatte verdier i tenanten: northeurope, uksouth, westeurope, norwayeast, norwaywest."
+    condition     = contains(["norwayeast", "westeurope", "northeurope", "uksouth"], var.location)
+    error_message = "Ugyldig location. Tillatte verdier i tenanten: norwayeast, westeurope, northeurope, uksouth."
   }
 }
 
-variable "ssh_public_key" {
-  description = "Offentlig SSH-nøkkel for admin-brukeren på VM-en"
-  type        = string
-}
-
-variable "nsg_rules" {
-  description = "Innkommende regler NSG-en skal generere"
-  type = list(object({
-    name     = string
-    priority = number
-    port     = string
-  }))
-  default = [
-    { name = "allow_ssh", priority = 100, port = "22" },
-  ]
-}
+# ssh_public_key og nsg_rules fra øving 3 er fjernet – ingen VM eller NSG i øving 4.

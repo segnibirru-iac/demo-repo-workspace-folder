@@ -13,8 +13,8 @@ output "location" {
   value       = azurerm_resource_group.main.location
 }
 
-
-output "vm_public_ip" {
-  description = "Offentlig IP-adresse til VM-en"
-  value       = azurerm_public_ip.main.ip_address
+# Lest ut av child-modulen: module.<modulnavn>.<output-navn>
+output "subnet_id" {
+  description = "ID til subnettet, hentet fra nettverksmodulen"
+  value       = module.network.subnet_id
 }
