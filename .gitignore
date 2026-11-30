@@ -42,3 +42,6 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Oving 5: miljofiler uten hemmeligheter skal versjonskontrolleres
+!module05/modul5-ovelse/environments/*/terraform.tfvars
