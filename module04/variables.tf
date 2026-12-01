@@ -29,3 +29,5 @@ variable "location" {
     error_message = "Ugyldig location. Tillatte verdier i tenanten: norwayeast, westeurope, northeurope, uksouth."
   }
 }
+
+
