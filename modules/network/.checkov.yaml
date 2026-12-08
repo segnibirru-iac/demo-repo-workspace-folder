@@ -1,0 +1,4 @@
+framework:
+  - terraform # bare Terraform – ikke YAML, Dockerfiler osv.
+compact: true # ikke vis kodeutdrag for hvert funn
+quiet: true   # vis bare det som feiler

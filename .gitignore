@@ -45,3 +45,5 @@ terraform.rc
 
 # Oving 5: miljofiler uten hemmeligheter skal versjonskontrolleres
 !module05/modul5-ovelse/environments/*/terraform.tfvars
+# Modul 9: child-moduler skal ikke ha låsefil (rotmodulen bestemmer versjonen)
+modules/**/.terraform.lock.hcl
