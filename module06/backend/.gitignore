@@ -1,0 +1,10 @@
+# Bootstrap-stacken kjører på lokal state. State-fila er det eneste som
+# husker backenden – ta vare på den på disk, men aldri commit den.
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Inneholder pipeline_principal_id og kortnavn – holdes utenfor Git.
+terraform.tfvars
+
+# .terraform.lock.hcl skal committes (låser provider-versjonen).

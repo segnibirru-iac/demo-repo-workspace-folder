@@ -1,0 +1,12 @@
+# Bare for B6, og bare hvis du IKKE har en lokal terraform.tfstate fra før.
+#
+# Gi fila nytt navn til local_backend_override.tf. Da overstyrer den
+# backend "azurerm" {} i main.tf, og prosjektet kjører midlertidig på lokal
+# state – slik det gjorde i øving 4–5. Kjør init + apply mot dev, slett fila,
+# og kjør init med -migrate-state. Da har du en ekte lokal state å flytte opp.
+#
+# *_override.tf ligger i .gitignore, så fila kommer aldri med i Git.
+
+terraform {
+  backend "local" {}
+}

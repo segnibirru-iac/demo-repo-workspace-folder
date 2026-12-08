@@ -1,0 +1,6 @@
+# Kopier til terraform.tfvars (som ligger i .gitignore) og fyll inn:
+#   Copy-Item terraform.tfvars.example terraform.tfvars
+
+kortnavn              = "sb95"
+location              = "norwayeast"
+pipeline_principal_id = "<object-id til service principal-en fra A1>"
