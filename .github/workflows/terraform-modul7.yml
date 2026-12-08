@@ -1,0 +1,101 @@
+name: terraform-modul7
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'module07/**'
+      - '.github/workflows/terraform-modul7.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'module07/**'
+      - '.github/workflows/terraform-modul7.yml'
+
+permissions:
+  id-token: write # OIDC mot Azure (modul 6)
+  contents: read  # checkout av koden
+
+concurrency:
+  group: terraform-module07-${{ github.ref }}
+  cancel-in-progress: false # en avbrutt apply etterlater en hengende lås
+
+defaults:
+  run:
+    working-directory: module07 # her bor Terraform-rota
+
+env:
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  build: # kvalitetsporten – ingen Azure-pålogging, ingen environment
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false # ingen state, ingen Azure
+      - run: terraform validate
+
+  plan: # på pull request – forhåndsvisning, endrer ingenting
+    needs: build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    environment: dev # gir subject ...:environment:dev, som credentialen krever
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Azure/login@v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform init \
+            -backend-config=backend.hcl \
+            -backend-config="key=module07/dev/network.tfstate"
+      - run: terraform plan -var-file="dev.tfvars" -no-color
+
+  apply-dev: # ved merge til main
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Azure/login@v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform init \
+            -backend-config=backend.hcl \
+            -backend-config="key=module07/dev/network.tfstate"
+      - run: terraform apply -auto-approve -var-file="dev.tfvars"
+
+  apply-prod: # etter dev – venter på godkjenning
+    needs: apply-dev
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: prod # required reviewers settes på dette miljøet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Azure/login@v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform init \
+            -backend-config=backend.hcl \
+            -backend-config="key=module07/prod/network.tfstate"
+      - run: terraform apply -auto-approve -var-file="prod.tfvars"
+
+
+      
